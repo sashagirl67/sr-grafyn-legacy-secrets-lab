@@ -1,0 +1,49 @@
+# Expected findings
+
+Use this as the answer key after a Grafyn scan of `main`. Line numbers are for the current `main`.
+
+## Should be reported (25 on `main`)
+
+| # | File | Line | Secret type | Scenarios |
+|---|------|------|-------------|-----------|
+| 1 | `deploy/gcp/reporting-sa.json` | 5 | GCP service-account private key | S6 |
+| 2 | `deploy/keys/deploy_id_rsa` | 1 | RSA private key | S6 |
+| 3 | `dotnet-inventory/appsettings.json` | 8 | SQL Server password (conn. string) | S6 |
+| 4 | `dotnet-inventory/appsettings.json` | 9 | Azure Storage account key | S6 |
+| 5 | `infra/.env` | 2 | Postgres password | S3 |
+| 6 | `infra/.env` | 3 | AWS access key ID | S3,S4 |
+| 7 | `infra/.env` | 4 | AWS secret access key | S3,S4 |
+| 8 | `infra/docker-compose.yml` | 6 | Postgres password | S3 |
+| 9 | `infra/docker-compose.yml` | 14 | MySQL password | S3 |
+| 10 | `infra/k8s/billing-db-secret.yaml` | 9 | K8s Secret password (base64) | S6 |
+| 11 | `infra/terraform/main.tf` | 3 | AWS access key ID | S3,S4 |
+| 12 | `infra/terraform/main.tf` | 4 | AWS secret access key | S3,S4 |
+| 13 | `infra/terraform/main.tf` | 14 | Postgres password | S3 |
+| 14 | `java-orders/src/main/java/com/example/orders/LegacyArchiveDao.java` | 10 | MySQL password (inline in code) | S6 |
+| 15 | `java-orders/src/main/resources/application.yml` | 8 | Spring datasource password | S6 |
+| 16 | `java-orders/src/main/resources/db.properties` | 4 | Oracle JDBC password | S6 |
+| 17 | `node-reporting/src/config.js` | 6 | MySQL password | S1,S2,S3 |
+| 18 | `node-reporting/src/config.js` | 11 | AWS access key ID | S1,S2,S4 |
+| 19 | `node-reporting/src/config.js` | 12 | AWS secret access key | S1,S2,S4 |
+| 20 | `python-billing/app/config.py` | 9 | Postgres password | S1,S2,S3 |
+| 21 | `python-billing/app/config.py` | 12 | AWS access key ID | S1,S2,S4 |
+| 22 | `python-billing/app/config.py` | 13 | AWS secret access key | S1,S2,S4 |
+| 23 | `python-billing/app/config.py` | 20 | SMTP password | S1,S2 |
+| 24 | `python-billing/app/config.py` | 23 | JWT signing secret | S1,S2 |
+| 25 | `scripts/backup_billing_db.sh` | 4 | Postgres password | S3 |
+
+## Should be reported from git history only (1)
+
+| File | Line | Secret type | Notes |
+|------|------|-------------|-------|
+| `legacy/old_db.ini` | 5 | SQL Server `sa` password | Added in the first commit, deleted in the second. Not on `main`. |
+
+## Should NOT be reported
+
+| File | Why |
+|------|-----|
+| `python-billing/app/settings_safe.py` | Environment lookups, `${VAR}` reference and a `<placeholder>` |
+| `negatives/safe_config.js` | `process.env` lookups and the literal `changeme` |
+| `negatives/application-template.yml` | `${DB_PASSWORD}` reference |
+| `infra/.env.example` | Empty values and a `<password>` placeholder |
+| `deploy/gcp/reporting-sa.json` `private_key_id`, `client_id` | Identifiers, not secrets (only the `private_key` is) |
