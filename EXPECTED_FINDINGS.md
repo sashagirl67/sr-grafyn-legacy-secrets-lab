@@ -36,7 +36,7 @@ Use this as the answer key after a Grafyn scan of `main`. Line numbers are for t
 
 | File | Line | Secret type | Notes |
 |------|------|-------------|-------|
-| `legacy/old_db.ini` | 5 | SQL Server `sa` password | Added in the first commit, deleted in the second. Not on `main`. |
+| `legacy/old_db.ini` | 5 | SQL Server `sa` password | Added in commit `4a536f2`, deleted in `499c5f2`. Not on `main`. |
 
 ## Should NOT be reported
 
