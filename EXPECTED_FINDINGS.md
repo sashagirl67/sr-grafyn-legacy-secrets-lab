@@ -2,7 +2,7 @@
 
 Use this as the answer key after a Grafyn scan of `main`. Line numbers are for the current `main`.
 
-## Should be reported (25 on `main`)
+## Should be reported (26 on `main`)
 
 | # | File | Line | Secret type | Scenarios |
 |---|------|------|-------------|-----------|
@@ -25,12 +25,15 @@ Use this as the answer key after a Grafyn scan of `main`. Line numbers are for t
 | 17 | `node-reporting/src/config.js` | 6 | MySQL password | S1,S2,S3 |
 | 18 | `node-reporting/src/config.js` | 11 | AWS access key ID | S1,S2,S4 |
 | 19 | `node-reporting/src/config.js` | 12 | AWS secret access key | S1,S2,S4 |
-| 20 | `python-billing/app/config.py` | 9 | Postgres password | S1,S2,S3 |
-| 21 | `python-billing/app/config.py` | 12 | AWS access key ID | S1,S2,S4 |
-| 22 | `python-billing/app/config.py` | 13 | AWS secret access key | S1,S2,S4 |
-| 23 | `python-billing/app/config.py` | 20 | SMTP password | S1,S2 |
-| 24 | `python-billing/app/config.py` | 23 | JWT signing secret | S1,S2 |
-| 25 | `scripts/backup_billing_db.sh` | 4 | Postgres password | S3 |
+| 20 | `node-reporting/src/services/summarizer.js` | 3 | OpenAI API key (inline in code) | S6, S8 |
+| 21 | `python-billing/app/config.py` | 9 | Postgres password | S1,S2,S3 |
+| 22 | `python-billing/app/config.py` | 12 | AWS access key ID | S1,S2,S4 |
+| 23 | `python-billing/app/config.py` | 13 | AWS secret access key | S1,S2,S4 |
+| 24 | `python-billing/app/config.py` | 20 | SMTP password | S1,S2 |
+| 25 | `python-billing/app/config.py` | 23 | JWT signing secret | S1,S2 |
+| 26 | `scripts/backup_billing_db.sh` | 4 | Postgres password | S3 |
+
+S8: the OpenAI key is shaped like a real `sk-proj-` key but is shorter and has no provider marker, the same way the keys in the Grafyn demo repo were made. A scanner that validates the real format will skip it.
 
 ## Should be reported from git history only (1)
 

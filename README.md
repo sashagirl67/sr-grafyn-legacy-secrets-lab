@@ -13,7 +13,7 @@ The answer key with exact files and line numbers is in [EXPECTED_FINDINGS.md](EX
 | `python-billing` | Python (psycopg2, boto3, smtplib, PyJWT) | One config module with five secrets, used by four modules |
 | `java-orders` | Spring Boot / JDBC | Passwords in `application.yml`, `db.properties` and inline in Java code |
 | `dotnet-inventory` | .NET 6 | SQL Server connection string and Azure Storage connection string in `appsettings.json` |
-| `node-reporting` | Node / Express | One config object with a MySQL password and an AWS key pair, used by three files |
+| `node-reporting` | Node / Express | One config object with a MySQL password and an AWS key pair, used by three files; an OpenAI key inline in `services/summarizer.js` |
 | `infra` | Docker Compose, Terraform, Kubernetes, `.env` | Infrastructure files with DB passwords and AWS keys |
 | `scripts`, `deploy` | Shell, PEM, GCP JSON | Backup script password, SSH deploy key, GCP service-account key |
 | `negatives` | Mixed | Safe patterns that must **not** be reported |
@@ -29,6 +29,7 @@ The answer key with exact files and line numbers is in [EXPECTED_FINDINGS.md](EX
 | S5 | Secret only in git history | `legacy/old_db.ini` (added, then deleted) | Is it found from history, and does the plan say that removing it from code is not enough? |
 | S6 | Non-code formats | YAML, `.properties`, JSON, Terraform, base64 K8s Secret, `.env`, shell, PEM, GCP JSON | Detection, and whether each remediation strategy makes sense for the format (for example env var vs. Key Vault for Terraform) |
 | S7 | False positives | `negatives/`, `settings_safe.py`, `.env.example` | None of these should be reported |
+| S8 | Format-shaped fake key | `node-reporting/src/services/summarizer.js` | The OpenAI key looks real but fails the real format (too short, no provider marker). Is it detected, and is Validity reported as Invalid rather than Unknown? |
 
 ## Remediation behaviour to check per finding
 
