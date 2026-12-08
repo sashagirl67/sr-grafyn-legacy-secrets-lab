@@ -4,7 +4,7 @@ Test repository for Grafyn **Code Security Exposures** detection and **AI Remedi
 
 > **Every credential in this repo is a randomly generated value that works nowhere.** The hosts, accounts and buckets are made up. Do not reuse anything from here.
 
-The answer key with exact files and line numbers is in [EXPECTED_FINDINGS.md](EXPECTED_FINDINGS.md).
+The answer key with exact files and line numbers is in [EXPECTED_FINDINGS.md](EXPECTED_FINDINGS.md). Azure remediation test cases, with what a correct fix looks like for each strategy, are in [AZURE_REMEDIATION_TESTS.md](AZURE_REMEDIATION_TESTS.md).
 
 ## Services
 
@@ -17,6 +17,11 @@ The answer key with exact files and line numbers is in [EXPECTED_FINDINGS.md](EX
 | `infra` | Docker Compose, Terraform, Kubernetes, `.env` | Infrastructure files with DB passwords and AWS keys |
 | `scripts`, `deploy` | Shell, PEM, GCP JSON | Backup script password, SSH deploy key, GCP service-account key |
 | `negatives` | Mixed | Safe patterns that must **not** be reported |
+| `azure-claims-api` | .NET 8 | Azure SQL, Service Bus and Entra client secret in `appsettings.json` |
+| `azure-claims-springboot` | Spring Boot 3 | Azure SQL, Service Bus and Entra client secret in `application.yml` |
+| `azure-policy-tomcat` | Java 11 on Tomcat | Azure SQL in `context.xml`; Storage key inline in Java code |
+| `azure-portal-netfx` | .NET Framework 4.8 | Azure SQL, Storage, Entra secret and SMTP password in `Web.config` |
+| `.github/workflows` | GitHub Actions | Entra client secret inline in `azure/login` creds |
 
 ## Test scenarios
 

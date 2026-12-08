@@ -35,6 +35,27 @@ Use this as the answer key after a Grafyn scan of `main`. Line numbers are for t
 
 S8: the OpenAI key is shaped like a real `sk-proj-` key but is shorter and has no provider marker, the same way the keys in the Grafyn demo repo were made. A scanner that validates the real format will skip it.
 
+
+## Azure set: should be reported (13 more on `main`)
+
+Added Dec 8, 2026 for Azure remediation testing. IDs match [AZURE_REMEDIATION_TESTS.md](AZURE_REMEDIATION_TESTS.md). The 26 findings above are unchanged, so the total on `main` is now **39**.
+
+| ID | File | Line | Secret type |
+|----|------|------|-------------|
+| A1 | `azure-claims-api/appsettings.json` | 8 | Azure SQL password (conn. string) |
+| A2 | `azure-claims-api/appsettings.json` | 9 | Azure Service Bus SharedAccessKey |
+| A3 | `azure-claims-api/appsettings.json` | 15 | Entra app client secret |
+| A4 | `azure-claims-springboot/src/main/resources/application.yml` | 8 | Azure SQL password (Spring datasource) |
+| A5 | `azure-claims-springboot/src/main/resources/application.yml` | 12 | Azure Service Bus SharedAccessKey |
+| A6 | `azure-claims-springboot/src/main/resources/application.yml` | 22 | Entra app client secret (Spring OAuth2) |
+| A7 | `azure-policy-tomcat/src/main/webapp/META-INF/context.xml` | 9 | Azure SQL password (Tomcat JNDI DataSource) |
+| A8 | `azure-policy-tomcat/src/main/java/com/acme/policy/AttachmentStore.java` | 11 | Azure Storage account key (inline in code) |
+| A9 | `azure-portal-netfx/Web.config` | 5 | Azure SQL password (conn. string) |
+| A10 | `azure-portal-netfx/Web.config` | 9 | Azure Storage account key |
+| A11 | `azure-portal-netfx/Web.config` | 12 | Entra app client secret |
+| A12 | `azure-portal-netfx/Web.config` | 15 | SMTP password |
+| A13 | `.github/workflows/deploy-claims-api.yml` | 17 | Entra client secret in azure/login creds |
+
 ## Should be reported from git history only (1)
 
 | File | Line | Secret type | Notes |
