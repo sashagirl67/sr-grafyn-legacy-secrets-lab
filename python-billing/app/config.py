@@ -1,5 +1,9 @@
 """Billing service configuration."""
 
+import os
+from azure.identity import DefaultAzureCredential
+from azure.keyvault.secrets import SecretClient
+
 DEBUG = False
 
 # Database
@@ -17,7 +21,9 @@ INVOICE_BUCKET = "billing-invoices-prod"
 # Outbound mail
 SMTP_HOST = "smtp.office365.com"
 SMTP_USER = "billing-noreply@example.com"
-SMTP_PASSWORD = "Mailer!MMKWlluX6c"
+vault_url = os.getenv('AZURE_KEYVAULT_URL', 'https://sr-grafyn-test-kv.vault.azure.net/')
+secret_client = SecretClient(vault_url=vault_url, credential=DefaultAzureCredential())
+SMTP_PASSWORD = secret_client.get_secret('sr-test-billing-smtp-password').value
 
 # Session tokens
 JWT_SECRET = "15634bf3affe7fdb1b62c15d027325cf858a3b20177f482fa5c1755f334da5a4"
