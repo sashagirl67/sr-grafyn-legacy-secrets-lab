@@ -11,5 +11,5 @@ services:
   reporting-mysql:
     image: mysql:5.7
     environment:
-      MYSQL_ROOT_PASSWORD: "Rpt_db%JBesvvqCgU"
+      MYSQL_ROOT_PASSWORD: "${sr-test-billing-smtp-password}"
       MYSQL_DATABASE: reporting
