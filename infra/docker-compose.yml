@@ -3,7 +3,7 @@ services:
     image: postgres:13
     environment:
       POSTGRES_USER: billing_app
-      POSTGRES_PASSWORD: "Billing2019$936B3oST7A"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
       POSTGRES_DB: billing
     ports:
       - "5432:5432"
