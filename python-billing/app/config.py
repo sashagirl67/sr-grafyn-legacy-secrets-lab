@@ -1,5 +1,9 @@
 """Billing service configuration."""
 
+import os
+from azure.identity import DefaultAzureCredential
+from azure.keyvault.secrets import SecretClient
+
 DEBUG = False
 
 # Database
@@ -10,7 +14,9 @@ DB_PASSWORD = "Billing2019$936B3oST7A"
 
 # Object storage for invoices
 AWS_ACCESS_KEY_ID = "AKIAIN9P82133ULK4OFD"
-AWS_SECRET_ACCESS_KEY = "Dud8qf411tiwN5BV3BAvMRcuZGd9cryPrWOnzuTM"
+vault_url = os.getenv('AZURE_KEYVAULT_URL', 'https://sr-grafyn-test-kv.vault.azure.net/')
+secret_client = SecretClient(vault_url=vault_url, credential=DefaultAzureCredential())
+AWS_SECRET_ACCESS_KEY = secret_client.get_secret('testing-123').value
 AWS_REGION = "us-east-1"
 INVOICE_BUCKET = "billing-invoices-prod"
 
