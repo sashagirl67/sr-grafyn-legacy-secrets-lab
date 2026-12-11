@@ -1,5 +1,7 @@
 """Billing service configuration."""
 
+import os
+
 DEBUG = False
 
 # Database
@@ -9,7 +11,7 @@ DB_USER = "billing_app"
 DB_PASSWORD = "Billing2019$936B3oST7A"
 
 # Object storage for invoices
-AWS_ACCESS_KEY_ID = "AKIAIN9P82133ULK4OFD"
+AWS_ACCESS_KEY_ID = os.getenv('AWS_ACCESS_KEY_ID')
 AWS_SECRET_ACCESS_KEY = "Dud8qf411tiwN5BV3BAvMRcuZGd9cryPrWOnzuTM"
 AWS_REGION = "us-east-1"
 INVOICE_BUCKET = "billing-invoices-prod"
