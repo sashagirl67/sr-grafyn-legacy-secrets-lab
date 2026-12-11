@@ -3,7 +3,7 @@ module.exports = {
   db: {
     host: 'reporting-mysql.prod.internal',
     user: 'reporting',
-    password: 'Rpt_db%JBesvvqCgU',
+    password: process.env.REPORTING_DB_PASSWORD,
     database: 'reporting',
   },
   aws: {
