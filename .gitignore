@@ -3,3 +3,12 @@ node_modules/
 bin/
 obj/
 target/
+
+# Secrets & Environment variables (Added by Grafyn Code Aegis)
+.env
+.env.local
+*.env
+*.pem
+*.key
+id_rsa*
+*.tfvars
