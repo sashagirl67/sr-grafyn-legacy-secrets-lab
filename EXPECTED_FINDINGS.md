@@ -56,6 +56,34 @@ Added Dec 8, 2026 for Azure remediation testing. IDs match [AZURE_REMEDIATION_TE
 | A12 | `azure-portal-netfx/Web.config` | 15 | SMTP password |
 | A13 | `.github/workflows/deploy-claims-api.yml` | 17 | Entra client secret in azure/login creds |
 
+## Node.js and Angular set: should be reported (17 more on `main`)
+
+Added Dec 12, 2026. The 39 findings above are unchanged, so the total on `main` is now **56**.
+
+| ID | File | Line | Secret type | What it tests |
+|----|------|------|-------------|---------------|
+| N1 | `node-payments/src/config/stripe.js` | 4 | Stripe secret key (`sk_live_`) | Provider key passed to an SDK constructor |
+| N2 | `node-payments/.npmrc` | 3 | npm auth token | `_authToken=` in `.npmrc`, unquoted |
+| N3 | `node-payments/.env.production` | 3 | Session secret | `.env.<stage>` file (not plain `.env`), unquoted |
+| N4 | `node-payments/package.json` | 8 | Postgres password | `PGPASSWORD=` inline in an npm script |
+| N5 | `node-payments/src/db/mongo.js` | 4 | MongoDB password | `mongodb+srv://user:pass@` URL |
+| N6 | `node-payments/src/auth/tokens.js` | 5 | JWT signing secret | Secret passed as a function argument to `jwt.sign()` |
+| N7 | `node-payments/src/notify/mailer.js` | 8 | SMTP password | Short key name `pass:` (nodemailer) |
+| N8 | `node-payments/src/notify/slack.js` | 3 | Slack incoming webhook URL | Webhook URL is itself the credential |
+| N9 | `node-payments/src/db/cosmos.js` | 5 | Azure Cosmos DB account key | Generic `key:` property, Azure SDK |
+| N10 | `node-payments/src/clients/partnerApi.js` | 6 | Bearer token (JWT) | Hardcoded `Authorization: 'Bearer …'` header |
+| N11 | `node-payments/src/clients/redis.js` | 4 | Azure Cache for Redis password | `rediss://default:pass@` URL |
+| NG1 | `angular-portal/src/environments/environment.prod.ts` | 4 | Backend API key | Private key shipped in a browser bundle |
+| NG2 | `angular-portal/src/environments/environment.prod.ts` | 8 | Entra app client secret | Client secret in a single-page app (should never be there) |
+| NG3 | `angular-portal/src/assets/config/app-config.json` | 3 | Azure Storage SAS token | `sig=` with write/delete permissions, valid to 2027 |
+| NG4 | `angular-portal/src/app/core/interceptors/api-key.interceptor.ts` | 5 | API key | Hyphenated header name `'X-Api-Key'` in `setHeaders` |
+| NG5 | `angular-portal/src/app/services/reporting.service.ts` | 7 | Service account password | TypeScript class field `private readonly svcPassword` |
+| NG6 | `angular-portal/proxy.conf.json` | 7 | Basic auth credentials | Base64 `user:password` in `Authorization: Basic` header |
+
+Notes:
+- All values are fake. The Stripe key, npm token and Slack webhook follow the real prefixes but are not valid. The Stripe key and the Slack webhook token are shorter than real ones (like S8), and the npm token fails its checksum, because GitHub push protection rejects real-format keys. The Entra secret avoids the `Q~` format for the same reason.
+- For NG1–NG6, the best remediation is usually to move the call to a backend, not to swap in an environment variable: anything in an Angular build, including `environment.prod.ts` and `assets/`, is downloaded by every browser.
+
 ## Should be reported from git history only (1)
 
 | File | Line | Secret type | Notes |
@@ -71,3 +99,7 @@ Added Dec 8, 2026 for Azure remediation testing. IDs match [AZURE_REMEDIATION_TE
 | `negatives/application-template.yml` | `${DB_PASSWORD}` reference |
 | `infra/.env.example` | Empty values and a `<password>` placeholder |
 | `deploy/gcp/reporting-sa.json` `private_key_id`, `client_id` | Identifiers, not secrets (only the `private_key` is) |
+| `node-payments/src/config/index.js` | `process.env` lookups and an empty default |
+| `node-payments/.env.example` | Empty value, `sk_test_your_key_here` and `<user>:<password>` placeholders |
+| `angular-portal/src/environments/environment.ts` | Dev settings with an empty API key |
+| `angular-portal/src/environments/environment*.ts` `clientId`, `tenantId` | Public Entra identifiers, not secrets (only `clientSecret` is) |

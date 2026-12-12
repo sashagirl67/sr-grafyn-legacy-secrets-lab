@@ -1,0 +1,10 @@
+{
+  "/api": {
+    "target": "https://portal-api.staging.acme.com",
+    "secure": true,
+    "changeOrigin": true,
+    "headers": {
+      "Authorization": "Basic cG9ydGFsX2FkbWluOjVZbTFDMTVBWUtvNmI4eVY="
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "documentsBaseUrl": "https://acmeportaldocs.blob.core.windows.net/uploads",
+  "blobSasToken": "?sv=2022-11-02&ss=b&srt=sco&sp=rwdlacx&se=2027-12-31T23:59:59Z&st=2026-01-01T00:00:00Z&spr=https&sig=6mjGLPBSi3OtCHxAjjjOt9ZBDSvMdlRy5JVgbAAniEA%3D",
+  "featureFlags": { "newDashboard": true }
+}
