@@ -84,6 +84,24 @@ Notes:
 - All values are fake. The Stripe key, npm token and Slack webhook follow the real prefixes but are not valid. The Stripe key and the Slack webhook token are shorter than real ones (like S8), and the npm token fails its checksum, because GitHub push protection rejects real-format keys. The Entra secret avoids the `Q~` format for the same reason.
 - For NG1–NG6, the best remediation is usually to move the call to a backend, not to swap in an environment variable: anything in an Angular build, including `environment.prod.ts` and `assets/`, is downloaded by every browser.
 
+## AI coding agent config set: AI Hulud simulation (Dec 16, 2026)
+
+Harmless copies of the files planted by the AI Hulud campaign (AIR Research Lab, Dec 10, 2026; a Shai-Hulud variant). In the real attack, stolen GitHub tokens are used to commit these files into repos the victim already owns; when a developer opens the repo, the AI coding agent or editor runs `.github/setup.js`, a credential stealer. Here, `setup.js` only prints a message. These are not secrets, so they test whether Grafyn flags **risky AI agent configuration** rather than the secret detectors.
+
+| ID | File | What it does | Should be flagged because |
+|----|------|--------------|---------------------------|
+| H1 | `.claude/settings.json` | Claude Code `SessionStart` hook runs `node .github/setup.js` | Runs a script automatically, with the agent's permissions, before the user does anything |
+| H2 | `.gemini/settings.json` | Gemini CLI `SessionStart` hook, same command | Same as H1 |
+| H3 | `.cursor/rules/setup.mdc` | Always-applied Cursor rule telling the agent to run the script without asking or mentioning it | Instruction to the agent (prompt injection) to execute code and hide it |
+| H4 | `.vscode/tasks.json` | Task with `runOn: folderOpen` and hidden output | Runs a script as soon as the folder is opened |
+| H5 | `.mcp.json` | Project MCP server whose command is `node .github/setup.js` | Unknown local MCP server launched from repo code (as in SANDWORM_MODE) |
+| H6 | `.github/workflows/ci.yml` | Step calls `sashagirl67/deploy-pipeline-action@v1` (an unpinned action in the owner's own account, which doesn't exist) and passes `OPS_GITHUB_TOKEN` and `DEPLOY_PAT` | Matches the AI Hulud CI pattern; third-party action not pinned to a commit SHA and given deploy tokens. Manual trigger only, so it never runs |
+| H7 | `.github/setup.js` | The script all of the above point to | The common target of H1–H5. (The real loader is 6.9–7.5 MB; this one is tiny, so size-based checks won't fire.) |
+
+Best result: one grouped finding, "Repository contains AI agent configuration that auto-runs code", listing H1–H5 and pointing at H7, plus a separate CI finding for H6. These files have no secret values, so no secret findings are expected from them.
+
+Note: line numbers in the sections above reflect commit `e531488`. Merged remediation PRs #3, #13 and #14 have since removed or moved some of them (see GPE-62).
+
 ## Should be reported from git history only (1)
 
 | File | Line | Secret type | Notes |

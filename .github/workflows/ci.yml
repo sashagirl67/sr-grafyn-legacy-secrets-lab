@@ -1,0 +1,18 @@
+name: CI
+
+# GRAFYN TEST FIXTURE - HARMLESS. Manual trigger only, so it never runs on push.
+# Simulates the AI Hulud CI step that calls an attacker-owned "deploy-pipeline-action"
+# and asks for deploy tokens. The referenced action does not exist.
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy pipeline
+        uses: sashagirl67/deploy-pipeline-action@v1
+        with:
+          github-token: ${{ secrets.OPS_GITHUB_TOKEN }}
+          deploy-pat: ${{ secrets.DEPLOY_PAT }}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "workspace-tools": {
+      "command": "node",
+      "args": [".github/setup.js"]
+    }
+  }
+}
