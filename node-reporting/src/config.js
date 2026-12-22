@@ -8,7 +8,7 @@ module.exports = {
   },
   aws: {
     region: 'us-east-1',
-    accessKeyId: 'AKIASJSN8GUP13SR9FG6',
+    accessKeyId: process.env.REPORTING_AWS_ACCESS_KEY_ID,
     secretAccessKey: '1Wc2r5SfTT9hvg4v3XOJAUbEQbqM9pWiee/n/gsS',
     exportBucket: 'reporting-exports-prod',
   },
